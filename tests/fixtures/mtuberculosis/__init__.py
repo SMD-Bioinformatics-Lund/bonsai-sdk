@@ -48,6 +48,12 @@ def mtuberculosis_tbprofiler_path(data_path: Path) -> Path:
 
 
 @pytest.fixture()
+def mtuberculosis_tbprofiler_v7_path(data_path: Path) -> Path:
+    """Get path for mtuberculosis tbprofiler v7 file"""
+    return data_path.joinpath("mtuberculosis", "tbprofiler_v7.json")
+
+
+@pytest.fixture()
 def mtuberculosis_snv_vcf_path(data_path: Path) -> Path:
     """Get path for mtuberculosis meta file"""
     return data_path.joinpath("mtuberculosis", "snv.vcf")

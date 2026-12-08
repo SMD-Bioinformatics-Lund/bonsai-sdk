@@ -47,10 +47,17 @@ def _get_sr_profie(pred: dict[str, Any]) -> dict[str, list[str]]:
         "capreomycin",
     ]
 
+    interpretation = pred.get("drug_resistance_interpretation")
     resistant: set[str] = set()
-    for hit in pred.get("dr_variants", []) or []:
-        for drug in hit.get("gene_associated_drugs", []) or []:
-            resistant.add(drug)
+    if interpretation:
+        drugs = [entry["drug"] for entry in interpretation]
+        resistant = {
+            entry["drug"] for entry in interpretation if entry["interpretation"] not in ("", "W")
+        }
+    else:
+        for hit in pred.get("dr_variants", []) or []:
+            for drug in hit.get("gene_associated_drugs", []) or []:
+                resistant.add(drug)
 
     susceptible = [drug for drug in drugs if drug not in resistant]
     return {"susceptible": sorted(susceptible), "resistant": sorted(resistant)}
@@ -147,6 +154,7 @@ def parse_drug_resistance_info(drugs: list[dict[str, str]]) -> list[PhenotypeInf
             PhenotypeInfo(
                 name=drug["drug"],
                 type=ElementType.AMR,
+                resistance_level=(drug.get("resistance_level") or "").lower() or None,
                 reference=[] if reference is None else [reference],
                 annotation_type=AnnotationType.TOOL,
                 annotation_author=AnalysisSoftware.TBPROFILER.value,
@@ -160,12 +168,15 @@ def parse_drug_resistance_info(drugs: list[dict[str, str]]) -> list[PhenotypeInf
 def _to_lineage_result(pred: dict[str, Any]) -> LineageResults:
     """Transpose prediction result into a lineage object."""
 
+    software_version = (pred.get("pipeline") or {}).get("software_version") or "0"
+    fraction_scale = 100 if int(software_version.split(".")[0]) >= 7 else 1
+
     return [
         LineageInformation(
             lineage=lin["lineage"],
             family=lin["family"],
             rd=lin["rd"],
-            fraction=lin["fraction"],
+            fraction=lin["fraction"] / fraction_scale,
             support=lin["support"],
         )
         for lin in (pred.get("lineage") or [])
@@ -186,7 +197,7 @@ class TbProfilerParser(BaseParser):
 
     software = TBPROFILER
     parser_name = "TbProfilerParser"
-    parser_version = 1
+    parser_version = 2
     schema_version = 1
 
     produces = {AnalysisType.AMR, AnalysisType.LINEAGE}
