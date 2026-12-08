@@ -31,3 +31,30 @@ def test_tbprofier_parser_results(mtuberculosis_tbprofiler_path):
 
     assert isinstance(res.value, list)
     assert isinstance(res.value[0], LineageInformation)
+
+
+def test_tbprofiler_v7_parser_results(mtuberculosis_tbprofiler_v7_path):
+    """Test that TbProfiler v7 results use the drug interpretation, resistance levels and lineage fractions."""
+
+    parser = TbProfilerParser()
+    result = parser.parse(mtuberculosis_tbprofiler_v7_path)
+
+    amr = result.results[AnalysisType.AMR]
+    assert amr.status == "parsed"
+    assert amr.value.phenotypes["resistant"] == [
+        "ethambutol",
+        "isoniazid",
+        "pyrazinamide",
+        "rifampicin",
+        "rifapentine",
+    ]
+    assert "bedaquiline" in amr.value.phenotypes["susceptible"]
+
+    katg = next(v for v in amr.value.variants if v.reference_sequence == "katG")
+    assert katg.phenotypes[0].resistance_level == "high"
+
+    lineages = result.results[AnalysisType.LINEAGE].value
+    assert all(0 <= lin.fraction <= 1 for lin in lineages)
+
+    version = parser.get_version(mtuberculosis_tbprofiler_v7_path)
+    assert version.version == "618cf0ff"
