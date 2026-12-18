@@ -2,6 +2,14 @@
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [v0.5.0]
+
+### Added
+
 - Serialize a computed STX `gene_symbol` display field containing distinct `stx1` and `stx2` types in hit order, stripping subtype suffixes and deduplicating hits across databases. Regenerate it from `hits` when loading results, retaining every supporting hit and its original details. [#27](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/27)
 - Parse Kraken reports into species predictions in the Bracken format, keeping only species-level rows with reads.
 
