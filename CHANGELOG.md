@@ -2,10 +2,16 @@
 
 ### Added
 
-- Serialize a computed STX `gene_symbol` display field containing distinct `stx1` and `stx2` types in hit order, stripping subtype suffixes and deduplicating hits across databases. Regenerate it from `hits` when loading results, retaining every supporting hit and its original details. [#27](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/27)
-- Parse Kraken reports into species predictions in the Bracken format, keeping only species-level rows with reads.
-
 ### Changed
+
+### Fixed
+
+## [v0.5.0]
+
+### Added
+
+- Serialize a computed STX `gene_symbol` display field containing distinct `stx1` and `stx2` types in hit order, stripping subtype suffixes and deduplicating hits across databases. Regenerate it from `hits` when loading results, retaining every supporting hit and its original details. [#27](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/27)
+- Parse Kraken reports into species predictions in the Bracken format, keeping only species-level rows with reads. [#17](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/17)
 
 ### Fixed
 
@@ -13,23 +19,22 @@
 - Preserve ResFinder gene and variant database identifiers in parsed and serialized results so Bonsai can populate both AMR table database captions. Accept database references stored as strings or lists. [#31](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/31)
 - Parse Mykrobe species-only and lineage-only selections without relying on the AMR parsing branch to initialize the analysis type. [#30](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/30)
 - Return an empty species list for header-only Bracken reports instead of a nested result dictionary. [#30](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/30)
-- Report samtools paired reads as read pairs rather than individual reads. [#30](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/30)
-- Include STX genes from the general virulence database alongside all dedicated `stx` database hits for VirulenceFinder v2/v3. Preserve hit origins in `ref_database`, using v2 database keys and v3 JSON reference attributes. [#20](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/20)
-- Return every VirulenceFinder v2/v3 STX match in a `hits` collection instead of a single best-hit result. Load stored multi-hit results into the STX result model. [#20](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/20)
-- Assign unique Mykrobe variant IDs across all drug rows in each parsed AMR result so ID-based curation, position lookup, and exports can distinguish findings. [#21](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/21)
+- Count each pair of reads once in samtools QC results. [#30](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/30)
+- Include STX genes from the general virulence database alongside all dedicated `stx` database hits for VirulenceFinder v2/v3. Preserve hit origins in `ref_database`, using v2 database keys and v3 JSON reference attributes. [#26](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/26)
+- Return every VirulenceFinder v2/v3 STX match in a `hits` collection. Load stored multi-hit results into the STX result model. [#26](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/26)
 - Assign unique Mykrobe variant IDs across all drug rows in each parsed AMR result so ID-based curation, position lookup, and exports can distinguish findings. Existing stored results and curations are not migrated. [#21](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/21)
-- Report unreadable or invalid ResFinder and MLST JSON as parser errors instead of absent results or "No findings"; validate MLST result counts. [#25](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/25)
-- Preserve parser exceptions as error envelopes in the shared wrapper instead of falling through with an uninitialized result. [#25](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/25)
-- Rewind multipart file streams to the beginning before retrying uploads after timeouts or connection failures, preserving analysis, coverage, and signature content. Fail explicitly if a stream cannot be rewound instead of retrying with empty files. Retries resend whole files, including caller-provided streams. [#24](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/24)
-- Preserve ResFinder gene antibiotic annotations in parsed and serialized results; previously the gene model silently discarded them. [#18](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/18)
+- Report unreadable or invalid ResFinder and MLST JSON as parser errors. Validate MLST result counts. [#25](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/25)
+- Return parser exceptions in error envelopes from the shared wrapper. [#25](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/25)
+- Rewind multipart file streams to the beginning before retrying uploads after timeouts or connection failures, preserving analysis, coverage, and signature content. Fail explicitly if a stream cannot be rewound. Retries resend whole files, including caller-provided streams. [#24](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/24)
+- Preserve ResFinder gene antibiotic annotations in parsed and serialized results. [#18](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/18)
 
 ### Migration
 
-- Reparse and reimport original ResFinder JSON results to populate database references in existing stored analyses. Upgrading alone does not update stored records; rerunning ResFinder is unnecessary. [#31](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/31)
-- Reparse and reimport original samtools reports to correct read-pair counts in existing stored QC results; upgrading alone does not update stored values. [#30](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/30)
-- Existing multi-hit STX records can be loaded and serialized with the new display field without reparsing their original reports. Re-import existing analyses to persist the field for database summary queries; upgrading alone does not modify stored records. [#27](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/27)
-- Reparse and reimport existing VirulenceFinder JSON results to populate each STX hit's `ref_database`, include previously omitted general-database STX hits, and convert older single-gene results to the `hits` format. Upgrading alone does not update stored results. The original JSON files can be reused without rerunning VirulenceFinder. [#20](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/20)
-- To correct IDs in existing Mykrobe AMR results, reparse and reimport the original Mykrobe CSV files with the updated parser. Upgrading alone does not renumber stored results; rerunning Mykrobe or reloading other analyses is unnecessary. Existing curations are not migrated. Where manual annotations exist, reconcile them against the actual variants before replacing results, since old numeric IDs may identify multiple findings. [#21](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/21)
+- Reparse and reimport original ResFinder JSON results to populate database references in existing analyses. There is no need to rerun ResFinder. [#31](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/31)
+- Reparse and reimport original samtools reports to correct read-pair counts in existing stored QC results. Upgrading alone does not update stored values. [#30](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/30)
+- Existing multi-hit STX records can be loaded and serialized with the new display field without reparsing their original reports. Re-import existing analyses to persist the field for database summary queries. Upgrading alone does not modify stored records. [#27](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/27)
+- Reparse and reimport existing VirulenceFinder JSON results to populate each STX hit's `ref_database`, include previously omitted general-database STX hits, and convert older single-gene results to the `hits` format. Upgrading alone does not update stored results. The original JSON files can be reused without rerunning VirulenceFinder. [#26](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/26)
+- To correct IDs in existing Mykrobe AMR results, reparse and reimport the original Mykrobe CSV files with the updated parser. Upgrading alone does not renumber stored results. There is no need to rerun Mykrobe or reload other analyses. Existing curations are not migrated. Where manual annotations exist, reconcile them against the actual variants before replacing results, since old numeric IDs may identify multiple findings. [#21](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/21)
 
 ## [v0.4.0]
 
