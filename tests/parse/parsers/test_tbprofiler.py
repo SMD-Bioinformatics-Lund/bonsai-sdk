@@ -1,5 +1,8 @@
 """Test parsing of TbProfiler results."""
 
+import json
+from io import StringIO
+
 from bonsai_libs.parse.models.base import ElementTypeResult, ParserOutput, ResultEnvelope
 from bonsai_libs.parse.models.enums import AnalysisType
 from bonsai_libs.parse.models.typing import LineageInformation
@@ -58,3 +61,18 @@ def test_tbprofiler_v7_parser_results(mtuberculosis_tbprofiler_v7_path):
 
     version = parser.get_version(mtuberculosis_tbprofiler_v7_path)
     assert version.version == "618cf0ff"
+
+
+def test_tbprofiler_warning_only_drug_is_not_called(mtuberculosis_tbprofiler_v7_path):
+    """Test that a drug whose only findings carry a warning is neither susceptible nor resistant."""
+
+    source = json.loads(mtuberculosis_tbprofiler_v7_path.read_text())
+    for entry in source["drug_resistance_interpretation"]:
+        if entry["drug"] == "rifampicin":
+            entry["interpretation"] = "W"
+
+    result = TbProfilerParser().parse(StringIO(json.dumps(source)), strict=True)
+
+    phenotypes = result.results[AnalysisType.AMR].value.phenotypes
+    assert phenotypes["resistant"] == ["ethambutol", "isoniazid", "pyrazinamide", "rifapentine"]
+    assert "rifampicin" not in phenotypes["susceptible"]

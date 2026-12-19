@@ -25,6 +25,7 @@ from bonsai_libs.parse.models.typing import LineageInformation, LineageResults
 from .utils import get_db_version
 
 TBPROFILER = AnalysisSoftware.TBPROFILER
+WARNING_ONLY = "W"
 
 
 def _get_sr_profie(pred: dict[str, Any]) -> dict[str, list[str]]:
@@ -50,10 +51,9 @@ def _get_sr_profie(pred: dict[str, Any]) -> dict[str, list[str]]:
     interpretation = pred.get("drug_resistance_interpretation")
     resistant: set[str] = set()
     if interpretation:
-        drugs = [entry["drug"] for entry in interpretation]
-        resistant = {
-            entry["drug"] for entry in interpretation if entry["interpretation"] not in ("", "W")
-        }
+        called = [entry for entry in interpretation if entry["interpretation"] != WARNING_ONLY]
+        drugs = [entry["drug"] for entry in called]
+        resistant = {entry["drug"] for entry in called if entry["interpretation"]}
     else:
         for hit in pred.get("dr_variants", []) or []:
             for drug in hit.get("gene_associated_drugs", []) or []:
