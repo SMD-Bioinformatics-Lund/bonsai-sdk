@@ -2,6 +2,8 @@
 
 from typing import Any, Sequence
 
+from packaging.version import Version
+
 from bonsai_libs.parse.io.json import read_json
 from bonsai_libs.parse.io.types import StreamOrPath
 from bonsai_libs.parse.core.base import BaseParser
@@ -26,6 +28,7 @@ from .utils import get_db_version
 
 TBPROFILER = AnalysisSoftware.TBPROFILER
 WARNING_ONLY = "W"
+PERCENT_LINEAGES_SINCE = Version("6.6.4")
 
 
 def _get_sr_profie(pred: dict[str, Any]) -> dict[str, list[str]]:
@@ -168,8 +171,8 @@ def parse_drug_resistance_info(drugs: list[dict[str, str]]) -> list[PhenotypeInf
 def _to_lineage_result(pred: dict[str, Any]) -> LineageResults:
     """Transpose prediction result into a lineage object."""
 
-    software_version = (pred.get("pipeline") or {}).get("software_version") or "0"
-    fraction_scale = 100 if int(software_version.split(".")[0]) >= 7 else 1
+    software_version = Version((pred.get("pipeline") or {}).get("software_version") or "0")
+    fraction_scale = 100 if software_version >= PERCENT_LINEAGES_SINCE else 1
 
     return [
         LineageInformation(

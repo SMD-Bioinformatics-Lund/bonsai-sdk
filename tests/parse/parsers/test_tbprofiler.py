@@ -3,6 +3,8 @@
 import json
 from io import StringIO
 
+import pytest
+
 from bonsai_libs.parse.models.base import ElementTypeResult, ParserOutput, ResultEnvelope
 from bonsai_libs.parse.models.enums import AnalysisType
 from bonsai_libs.parse.models.typing import LineageInformation
@@ -76,3 +78,21 @@ def test_tbprofiler_warning_only_drug_is_not_called(mtuberculosis_tbprofiler_v7_
     phenotypes = result.results[AnalysisType.AMR].value.phenotypes
     assert phenotypes["resistant"] == ["ethambutol", "isoniazid", "pyrazinamide", "rifapentine"]
     assert "rifampicin" not in phenotypes["susceptible"]
+
+
+@pytest.mark.parametrize(
+    "version,written",
+    [("6.3.0", 0.98), ("6.6.3", 0.98), ("6.6.4", 98.0), ("6.7.0", 98.0), ("7.0.1", 98.0)],
+)
+def test_tbprofiler_lineage_fraction_scale(mtuberculosis_tbprofiler_v7_path, version, written):
+    """Test that lineage fractions are rescaled from the first version that writes percentages."""
+
+    source = json.loads(mtuberculosis_tbprofiler_v7_path.read_text())
+    source["pipeline"]["software_version"] = version
+    for lineage in source["lineage"]:
+        lineage["fraction"] = written
+
+    result = TbProfilerParser().parse(StringIO(json.dumps(source)), strict=True)
+
+    lineages = result.results[AnalysisType.LINEAGE].value
+    assert [lineage.fraction for lineage in lineages] == pytest.approx([0.98, 0.98])
