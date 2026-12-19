@@ -6,6 +6,8 @@
 
 ### Fixed
 
+- Parse TB-Profiler v7 output: use `drug_resistance_interpretation` for the S/R profile, leaving out drugs whose only findings carry a warning (`W`), pass on `resistance_level` and read the lowercase db `date`. Scale lineage fractions to 0-1 for TB-Profiler 6.6.4 and later, which write percentages. [#33](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/issues/33)
+
 ## [v0.5.0]
 
 ### Added
@@ -17,7 +19,6 @@
 
 ### Fixed
 
-- Parse TB-Profiler v7 output: use `drug_resistance_interpretation` for the S/R profile, pass on `resistance_level`, scale lineage fractions to 0-1 and read the lowercase db `date`. [#33](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/issues/33)
 - Preserve missing Gambitcore QC flags, core metrics and scientific names when an assessment is skipped. Report malformed core counts with their input value. [#32](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/32)
 - Preserve ResFinder gene and variant database identifiers in parsed and serialized results so Bonsai can populate both AMR table database captions. Accept database references stored as strings or lists. [#31](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/31)
 - Parse Mykrobe species-only and lineage-only selections without relying on the AMR parsing branch to initialize the analysis type. [#30](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/30)
