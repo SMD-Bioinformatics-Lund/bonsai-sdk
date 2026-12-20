@@ -46,4 +46,4 @@ analysis_result:
   uri: ./quast.tsv
 - software: tbprofiler
   software_version: 6.3.0
-  uri: ./tbprofiler.json
+  uri: ./tbprofiler.v6.json

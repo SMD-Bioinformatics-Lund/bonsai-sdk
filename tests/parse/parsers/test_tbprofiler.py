@@ -11,11 +11,11 @@ from bonsai_libs.parse.models.typing import LineageInformation
 from bonsai_libs.parse.parsers.tbprofiler import TbProfilerParser
 
 
-def test_tbprofier_parser_results(mtuberculosis_tbprofiler_path):
+def test_tbprofiler_v6_parser_results(mtuberculosis_tbprofiler_v6_path):
     """Test that the TbProfilerParser produces the expected result and data types."""
 
     parser = TbProfilerParser()
-    result = parser.parse(mtuberculosis_tbprofiler_path)
+    result = parser.parse(mtuberculosis_tbprofiler_v6_path)
 
     # test that result is method index
     assert isinstance(result, ParserOutput)
@@ -29,6 +29,8 @@ def test_tbprofier_parser_results(mtuberculosis_tbprofiler_path):
 
     # test parser results
     assert isinstance(res.value, ElementTypeResult)
+    assert res.value.phenotypes["resistant"] == ["isoniazid", "rifampicin", "streptomycin"]
+    assert "pyrazinamide" in res.value.phenotypes["susceptible"]
 
     res = result.results[AnalysisType.LINEAGE]
     assert isinstance(res, ResultEnvelope)
@@ -36,6 +38,10 @@ def test_tbprofier_parser_results(mtuberculosis_tbprofiler_path):
 
     assert isinstance(res.value, list)
     assert isinstance(res.value[0], LineageInformation)
+    assert all(0 <= lineage.fraction <= 1 for lineage in res.value)
+
+    version = parser.get_version(mtuberculosis_tbprofiler_v6_path)
+    assert version.version == "converged_who_fohm_tbdb_2024-05-08"
 
 
 def test_tbprofiler_v7_parser_results(mtuberculosis_tbprofiler_v7_path):

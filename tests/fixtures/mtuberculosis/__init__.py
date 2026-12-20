@@ -42,15 +42,15 @@ def mtuberculosis_quast_path(data_path: Path) -> Path:
 
 
 @pytest.fixture()
-def mtuberculosis_tbprofiler_path(data_path: Path) -> Path:
-    """Get path for mtuberculosis tbprofiler file"""
-    return data_path.joinpath("mtuberculosis", "tbprofiler.json")
+def mtuberculosis_tbprofiler_v6_path(data_path: Path) -> Path:
+    """Get path for mtuberculosis tbprofiler v6 file"""
+    return data_path.joinpath("mtuberculosis", "tbprofiler.v6.json")
 
 
 @pytest.fixture()
 def mtuberculosis_tbprofiler_v7_path(data_path: Path) -> Path:
     """Get path for mtuberculosis tbprofiler v7 file"""
-    return data_path.joinpath("mtuberculosis", "tbprofiler_v7.json")
+    return data_path.joinpath("mtuberculosis", "tbprofiler.v7.json")
 
 
 @pytest.fixture()
