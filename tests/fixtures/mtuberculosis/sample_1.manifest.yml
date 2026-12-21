@@ -15,7 +15,7 @@ metadata:
 database_info:
 - name: tbdb
   software: tbprofiler
-  version: 4907915526b52ac2f20f1324613f5d4dc951e0bd
+  version: 618cf0ff
 reference_genome_accession: GCF_000195955.2
 nextflow_run_info: ./analysis_meta.json
 ref_genome_sequence: ./genome.fasta
@@ -45,5 +45,5 @@ analysis_result:
   software_version: 5.2.0
   uri: ./quast.tsv
 - software: tbprofiler
-  software_version: 6.3.0
-  uri: ./tbprofiler.v6.json
+  software_version: 7.0.1
+  uri: ./tbprofiler.v7.json
