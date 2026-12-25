@@ -1,0 +1,1194 @@
+{
+    "schema_version": "1.0.0",
+    "id": "sim02_mdr",
+    "timestamp": "2026-12-07T10:30:17.417058",
+    "pipeline": {
+        "software_version": "7.0.1",
+        "db_version": {
+            "name": "who_v3",
+            "repo": "git@github.com:jodyphelan/tbdb.git",
+            "branch": "master",
+            "commit": "618cf0ff",
+            "status": "modified",
+            "author": "jodyphelan",
+            "date": "Wed Mar 11 19:33:35 2026 +0100",
+            "db-schema-version": "2.1.0",
+            "tb-profiler-version": ">=7.0.0,<8.0.0"
+        },
+        "software": [
+            {
+                "process": "trimming",
+                "software": "trimmomatic",
+                "version": "0.42"
+            },
+            {
+                "process": "mapping",
+                "software": "bwa",
+                "version": "0.7.1"
+            },
+            {
+                "process": "variant_calling",
+                "software": "freebayes",
+                "version": "1.3.1"
+            },
+            {
+                "process": "long_variant_calling",
+                "software": "delly",
+                "version": "1.3.3"
+            },
+            {
+                "process": "depth_calculation",
+                "software": "samtools",
+                "version": "1.23"
+            }
+        ]
+    },
+    "notes": [],
+    "lineage": [
+        {
+            "fraction": 100.0,
+            "lineage": "lineage4",
+            "family": "Euro-American",
+            "rd": "None",
+            "support": [
+                {
+                    "id": "lineage4",
+                    "chrom": "Chromosome",
+                    "pos": 206481,
+                    "target_allele_count": 65,
+                    "other_allele_count": 0,
+                    "all_allele_count": 65,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4",
+                    "chrom": "Chromosome",
+                    "pos": 498531,
+                    "target_allele_count": 59,
+                    "other_allele_count": 0,
+                    "all_allele_count": 59,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4",
+                    "chrom": "Chromosome",
+                    "pos": 546357,
+                    "target_allele_count": 50,
+                    "other_allele_count": 0,
+                    "all_allele_count": 50,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4",
+                    "chrom": "Chromosome",
+                    "pos": 599868,
+                    "target_allele_count": 63,
+                    "other_allele_count": 0,
+                    "all_allele_count": 63,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4",
+                    "chrom": "Chromosome",
+                    "pos": 662911,
+                    "target_allele_count": 47,
+                    "other_allele_count": 0,
+                    "all_allele_count": 47,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4",
+                    "chrom": "Chromosome",
+                    "pos": 931123,
+                    "target_allele_count": 66,
+                    "other_allele_count": 0,
+                    "all_allele_count": 66,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4",
+                    "chrom": "Chromosome",
+                    "pos": 1250340,
+                    "target_allele_count": 70,
+                    "other_allele_count": 0,
+                    "all_allele_count": 70,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4",
+                    "chrom": "Chromosome",
+                    "pos": 2825466,
+                    "target_allele_count": 68,
+                    "other_allele_count": 0,
+                    "all_allele_count": 68,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4",
+                    "chrom": "Chromosome",
+                    "pos": 2994187,
+                    "target_allele_count": 46,
+                    "other_allele_count": 0,
+                    "all_allele_count": 46,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4",
+                    "chrom": "Chromosome",
+                    "pos": 3830695,
+                    "target_allele_count": 59,
+                    "other_allele_count": 0,
+                    "all_allele_count": 59,
+                    "target_allele_percent": 100.0
+                }
+            ]
+        },
+        {
+            "fraction": 100.0,
+            "lineage": "lineage4.9",
+            "family": "Euro-American (H37Rv-like)",
+            "rd": "None",
+            "support": [
+                {
+                    "id": "lineage4.9",
+                    "chrom": "Chromosome",
+                    "pos": 311613,
+                    "target_allele_count": 47,
+                    "other_allele_count": 0,
+                    "all_allele_count": 47,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4.9",
+                    "chrom": "Chromosome",
+                    "pos": 420008,
+                    "target_allele_count": 72,
+                    "other_allele_count": 0,
+                    "all_allele_count": 72,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4.9",
+                    "chrom": "Chromosome",
+                    "pos": 541201,
+                    "target_allele_count": 60,
+                    "other_allele_count": 0,
+                    "all_allele_count": 60,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4.9",
+                    "chrom": "Chromosome",
+                    "pos": 903913,
+                    "target_allele_count": 75,
+                    "other_allele_count": 0,
+                    "all_allele_count": 75,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4.9",
+                    "chrom": "Chromosome",
+                    "pos": 1396922,
+                    "target_allele_count": 64,
+                    "other_allele_count": 0,
+                    "all_allele_count": 64,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4.9",
+                    "chrom": "Chromosome",
+                    "pos": 1759252,
+                    "target_allele_count": 75,
+                    "other_allele_count": 0,
+                    "all_allele_count": 75,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4.9",
+                    "chrom": "Chromosome",
+                    "pos": 1907296,
+                    "target_allele_count": 67,
+                    "other_allele_count": 0,
+                    "all_allele_count": 67,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4.9",
+                    "chrom": "Chromosome",
+                    "pos": 2022868,
+                    "target_allele_count": 65,
+                    "other_allele_count": 0,
+                    "all_allele_count": 65,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4.9",
+                    "chrom": "Chromosome",
+                    "pos": 3367765,
+                    "target_allele_count": 60,
+                    "other_allele_count": 0,
+                    "all_allele_count": 60,
+                    "target_allele_percent": 100.0
+                },
+                {
+                    "id": "lineage4.9",
+                    "chrom": "Chromosome",
+                    "pos": 3823159,
+                    "target_allele_count": 59,
+                    "other_allele_count": 0,
+                    "all_allele_count": 59,
+                    "target_allele_percent": 100.0
+                }
+            ]
+        }
+    ],
+    "main_lineage": "lineage4",
+    "sub_lineage": "lineage4.9",
+    "spoligotype": null,
+    "drtype": "MDR-TB",
+    "drug_resistance_interpretation": [
+        {
+            "drug": "rifampicin",
+            "interpretation": "R",
+            "resistance_mechanisms": [
+                "rpoB:p.Ser450Leu"
+            ],
+            "resistance_level": [],
+            "comments": [
+                ""
+            ]
+        },
+        {
+            "drug": "rifapentine",
+            "interpretation": "R",
+            "resistance_mechanisms": [
+                "rpoB:p.Ser450Leu"
+            ],
+            "resistance_level": [],
+            "comments": [
+                "Groups 1-5 classifications for rifampicin also apply to rifapentine."
+            ]
+        },
+        {
+            "drug": "isoniazid",
+            "interpretation": "R (high)",
+            "resistance_mechanisms": [
+                "katG:p.Ser315Thr"
+            ],
+            "resistance_level": [
+                "high"
+            ],
+            "comments": [
+                "High-level resistance"
+            ]
+        },
+        {
+            "drug": "ethambutol",
+            "interpretation": "R",
+            "resistance_mechanisms": [
+                "embB:p.Met306Val"
+            ],
+            "resistance_level": [],
+            "comments": [
+                ""
+            ]
+        },
+        {
+            "drug": "pyrazinamide",
+            "interpretation": "R",
+            "resistance_mechanisms": [
+                "pncA:p.His57Asp"
+            ],
+            "resistance_level": [],
+            "comments": [
+                ""
+            ]
+        },
+        {
+            "drug": "moxifloxacin",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "levofloxacin",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "bedaquiline",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "delamanid",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "pretomanid",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "linezolid",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "streptomycin",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "amikacin",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "kanamycin",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "capreomycin",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "clofazimine",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "ethionamide",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "prothionamide",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "para-aminosalicylic_acid",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "cycloserine",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        },
+        {
+            "drug": "terizidone",
+            "interpretation": "",
+            "resistance_mechanisms": [],
+            "resistance_level": [],
+            "comments": []
+        }
+    ],
+    "intrinsic_dr": [],
+    "dr_variants": [
+        {
+            "chrom": "Chromosome",
+            "pos": 761155,
+            "ref": "C",
+            "alt": "T",
+            "depth": 63,
+            "freq": 1.0,
+            "sv": false,
+            "filter": "pass",
+            "forward_reads": 35,
+            "reverse_reads": 28,
+            "sv_len": null,
+            "gene_id": "Rv0667",
+            "gene_name": "rpoB",
+            "feature_id": "transcript:Rv0667",
+            "type": "missense_variant",
+            "change": "p.Ser450Leu",
+            "nucleotide_change": "c.1349C>T",
+            "protein_change": "p.Ser450Leu",
+            "annotation": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "rifampicin",
+                    "confidence": "Assoc w R",
+                    "source": "WHOv3",
+                    "resistance_level": "",
+                    "comment": ""
+                },
+                {
+                    "type": "drug_resistance",
+                    "drug": "rifapentine",
+                    "confidence": "Assoc w R",
+                    "source": "WHOv3",
+                    "resistance_level": "",
+                    "comment": "Groups 1-5 classifications for rifampicin also apply to rifapentine."
+                }
+            ],
+            "consequences": [
+                {
+                    "gene_id": "Rv0667",
+                    "gene_name": "rpoB",
+                    "feature_id": "transcript:Rv0667",
+                    "type": "missense_variant",
+                    "nucleotide_change": "c.1349C>T",
+                    "protein_change": "p.Ser450Leu",
+                    "sequence_hgvs": "Chromosome:g.761155C>T",
+                    "annotation": [
+                        {
+                            "type": "drug_resistance",
+                            "drug": "rifampicin",
+                            "confidence": "Assoc w R - Interim",
+                            "source": "WHOv3",
+                            "resistance_level": "",
+                            "comment": ""
+                        },
+                        {
+                            "type": "drug_resistance",
+                            "drug": "rifampicin",
+                            "confidence": "Assoc w R",
+                            "source": "WHOv3",
+                            "resistance_level": "",
+                            "comment": ""
+                        },
+                        {
+                            "type": "drug_resistance",
+                            "drug": "rifapentine",
+                            "confidence": "Assoc w R - Interim",
+                            "source": "WHOv3",
+                            "resistance_level": "",
+                            "comment": "Groups 1-5 classifications for rifampicin also apply to rifapentine."
+                        },
+                        {
+                            "type": "drug_resistance",
+                            "drug": "rifapentine",
+                            "confidence": "Assoc w R",
+                            "source": "WHOv3",
+                            "resistance_level": "",
+                            "comment": "Groups 1-5 classifications for rifampicin also apply to rifapentine."
+                        }
+                    ]
+                }
+            ],
+            "drugs": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "rifampicin",
+                    "confidence": "Assoc w R",
+                    "source": "WHOv3",
+                    "resistance_level": "",
+                    "comment": ""
+                },
+                {
+                    "type": "drug_resistance",
+                    "drug": "rifapentine",
+                    "confidence": "Assoc w R",
+                    "source": "WHOv3",
+                    "resistance_level": "",
+                    "comment": "Groups 1-5 classifications for rifampicin also apply to rifapentine."
+                }
+            ],
+            "locus_tag": "Rv0667",
+            "gene_associated_drugs": [
+                "rifampicin",
+                "rifapentine"
+            ]
+        },
+        {
+            "chrom": "Chromosome",
+            "pos": 2155168,
+            "ref": "C",
+            "alt": "G",
+            "depth": 55,
+            "freq": 1.0,
+            "sv": false,
+            "filter": "pass",
+            "forward_reads": 23,
+            "reverse_reads": 32,
+            "sv_len": null,
+            "gene_id": "Rv1908c",
+            "gene_name": "katG",
+            "feature_id": "transcript:Rv1908c",
+            "type": "missense_variant",
+            "change": "p.Ser315Thr",
+            "nucleotide_change": "c.944G>C",
+            "protein_change": "p.Ser315Thr",
+            "annotation": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "isoniazid",
+                    "confidence": "Assoc w R",
+                    "source": "WHOv3",
+                    "resistance_level": "High",
+                    "comment": "High-level resistance"
+                }
+            ],
+            "consequences": [
+                {
+                    "gene_id": "Rv1908c",
+                    "gene_name": "katG",
+                    "feature_id": "transcript:Rv1908c",
+                    "type": "missense_variant",
+                    "nucleotide_change": "c.944G>C",
+                    "protein_change": "p.Ser315Thr",
+                    "sequence_hgvs": "Chromosome:g.2155168C>G",
+                    "annotation": [
+                        {
+                            "type": "drug_resistance",
+                            "drug": "isoniazid",
+                            "confidence": "Assoc w R",
+                            "source": "WHOv3",
+                            "resistance_level": "High",
+                            "comment": "High-level resistance"
+                        }
+                    ]
+                }
+            ],
+            "drugs": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "isoniazid",
+                    "confidence": "Assoc w R",
+                    "source": "WHOv3",
+                    "resistance_level": "High",
+                    "comment": "High-level resistance"
+                }
+            ],
+            "locus_tag": "Rv1908c",
+            "gene_associated_drugs": [
+                "isoniazid"
+            ]
+        },
+        {
+            "chrom": "Chromosome",
+            "pos": 2289073,
+            "ref": "G",
+            "alt": "C",
+            "depth": 66,
+            "freq": 1.0,
+            "sv": false,
+            "filter": "pass",
+            "forward_reads": 43,
+            "reverse_reads": 23,
+            "sv_len": null,
+            "gene_id": "Rv2043c",
+            "gene_name": "pncA",
+            "feature_id": "transcript:Rv2043c",
+            "type": "missense_variant",
+            "change": "p.His57Asp",
+            "nucleotide_change": "c.169C>G",
+            "protein_change": "p.His57Asp",
+            "annotation": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "pyrazinamide",
+                    "confidence": "Assoc w R",
+                    "source": "WHOv3",
+                    "resistance_level": "",
+                    "comment": ""
+                }
+            ],
+            "consequences": [
+                {
+                    "gene_id": "Rv2043c",
+                    "gene_name": "pncA",
+                    "feature_id": "transcript:Rv2043c",
+                    "type": "missense_variant",
+                    "nucleotide_change": "c.169C>G",
+                    "protein_change": "p.His57Asp",
+                    "sequence_hgvs": "Chromosome:g.2289073G>C",
+                    "annotation": [
+                        {
+                            "type": "drug_resistance",
+                            "drug": "pyrazinamide",
+                            "confidence": "Assoc w R",
+                            "source": "WHOv3",
+                            "resistance_level": "",
+                            "comment": ""
+                        }
+                    ]
+                }
+            ],
+            "drugs": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "pyrazinamide",
+                    "confidence": "Assoc w R",
+                    "source": "WHOv3",
+                    "resistance_level": "",
+                    "comment": ""
+                }
+            ],
+            "locus_tag": "Rv2043c",
+            "gene_associated_drugs": [
+                "pyrazinamide"
+            ]
+        },
+        {
+            "chrom": "Chromosome",
+            "pos": 4247429,
+            "ref": "A",
+            "alt": "G",
+            "depth": 50,
+            "freq": 1.0,
+            "sv": false,
+            "filter": "pass",
+            "forward_reads": 27,
+            "reverse_reads": 23,
+            "sv_len": null,
+            "gene_id": "Rv3795",
+            "gene_name": "embB",
+            "feature_id": "transcript:Rv3795",
+            "type": "missense_variant",
+            "change": "p.Met306Val",
+            "nucleotide_change": "c.916A>G",
+            "protein_change": "p.Met306Val",
+            "annotation": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "ethambutol",
+                    "confidence": "Assoc w R",
+                    "source": "WHOv3",
+                    "resistance_level": "",
+                    "comment": ""
+                }
+            ],
+            "consequences": [
+                {
+                    "gene_id": "Rv3795",
+                    "gene_name": "embB",
+                    "feature_id": "transcript:Rv3795",
+                    "type": "missense_variant",
+                    "nucleotide_change": "c.916A>G",
+                    "protein_change": "p.Met306Val",
+                    "sequence_hgvs": "Chromosome:g.4247429A>G",
+                    "annotation": [
+                        {
+                            "type": "drug_resistance",
+                            "drug": "ethambutol",
+                            "confidence": "Assoc w R",
+                            "source": "WHOv3",
+                            "resistance_level": "",
+                            "comment": ""
+                        }
+                    ]
+                }
+            ],
+            "drugs": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "ethambutol",
+                    "confidence": "Assoc w R",
+                    "source": "WHOv3",
+                    "resistance_level": "",
+                    "comment": ""
+                }
+            ],
+            "locus_tag": "Rv3795",
+            "gene_associated_drugs": [
+                "ethambutol"
+            ]
+        }
+    ],
+    "other_variants": [],
+    "qc_fail_variants": [],
+    "qc": {
+        "percent_reads_mapped": 100.0,
+        "num_reads_mapped": 1800000,
+        "target_median_depth": 61.0,
+        "genome_median_depth": 61.0,
+        "target_qc": [
+            {
+                "target": "dnaA",
+                "percent_depth_pass": 97.83,
+                "median_depth": 56.0
+            },
+            {
+                "target": "gyrB",
+                "percent_depth_pass": 100.0,
+                "median_depth": 63.0
+            },
+            {
+                "target": "gyrA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 64.0
+            },
+            {
+                "target": "Rv0010c",
+                "percent_depth_pass": 100.0,
+                "median_depth": 66.0
+            },
+            {
+                "target": "Rv0077c",
+                "percent_depth_pass": 100.0,
+                "median_depth": 63.0
+            },
+            {
+                "target": "Rv0078",
+                "percent_depth_pass": 100.0,
+                "median_depth": 69.0
+            },
+            {
+                "target": "fgd1",
+                "percent_depth_pass": 100.0,
+                "median_depth": 59.0
+            },
+            {
+                "target": "mshA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 62.0
+            },
+            {
+                "target": "ccsA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 61.0
+            },
+            {
+                "target": "Rv0565c",
+                "percent_depth_pass": 100.0,
+                "median_depth": 55.0
+            },
+            {
+                "target": "hadA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 59.0
+            },
+            {
+                "target": "nusG",
+                "percent_depth_pass": 100.0,
+                "median_depth": 64.0
+            },
+            {
+                "target": "mmaA3",
+                "percent_depth_pass": 100.0,
+                "median_depth": 56.0
+            },
+            {
+                "target": "rpoB",
+                "percent_depth_pass": 100.0,
+                "median_depth": 63.0
+            },
+            {
+                "target": "rpoC",
+                "percent_depth_pass": 100.0,
+                "median_depth": 58.0
+            },
+            {
+                "target": "mmpL5",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "mmpS5",
+                "percent_depth_pass": 100.0,
+                "median_depth": 67.0
+            },
+            {
+                "target": "mmpR5",
+                "percent_depth_pass": 100.0,
+                "median_depth": 66.0
+            },
+            {
+                "target": "rpsL",
+                "percent_depth_pass": 100.0,
+                "median_depth": 57.0
+            },
+            {
+                "target": "rplC",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "Rv1129c",
+                "percent_depth_pass": 100.0,
+                "median_depth": 65.0
+            },
+            {
+                "target": "fbiC",
+                "percent_depth_pass": 100.0,
+                "median_depth": 56.0
+            },
+            {
+                "target": "sigE",
+                "percent_depth_pass": 100.0,
+                "median_depth": 64.0
+            },
+            {
+                "target": "Rv1258c",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "embR",
+                "percent_depth_pass": 100.0,
+                "median_depth": 58.0
+            },
+            {
+                "target": "atpE",
+                "percent_depth_pass": 100.0,
+                "median_depth": 55.0
+            },
+            {
+                "target": "rrs",
+                "percent_depth_pass": 100.0,
+                "median_depth": 61.0
+            },
+            {
+                "target": "rrl",
+                "percent_depth_pass": 100.0,
+                "median_depth": 62.0
+            },
+            {
+                "target": "Rv1453",
+                "percent_depth_pass": 100.0,
+                "median_depth": 62.0
+            },
+            {
+                "target": "inhA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "rpsA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "tsnR",
+                "percent_depth_pass": 100.0,
+                "median_depth": 66.0
+            },
+            {
+                "target": "tlyA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 64.0
+            },
+            {
+                "target": "cycA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 64.0
+            },
+            {
+                "target": "bacA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "ndh",
+                "percent_depth_pass": 100.0,
+                "median_depth": 65.0
+            },
+            {
+                "target": "katG",
+                "percent_depth_pass": 100.0,
+                "median_depth": 58.0
+            },
+            {
+                "target": "PPE35",
+                "percent_depth_pass": 100.0,
+                "median_depth": 64.0
+            },
+            {
+                "target": "Rv1979c",
+                "percent_depth_pass": 100.0,
+                "median_depth": 61.0
+            },
+            {
+                "target": "pncA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 64.0
+            },
+            {
+                "target": "Rv2073c",
+                "percent_depth_pass": 100.0,
+                "median_depth": 62.0
+            },
+            {
+                "target": "mshC",
+                "percent_depth_pass": 100.0,
+                "median_depth": 66.0
+            },
+            {
+                "target": "eis",
+                "percent_depth_pass": 100.0,
+                "median_depth": 64.0
+            },
+            {
+                "target": "ahpC",
+                "percent_depth_pass": 100.0,
+                "median_depth": 57.0
+            },
+            {
+                "target": "Rv2477c",
+                "percent_depth_pass": 100.0,
+                "median_depth": 59.0
+            },
+            {
+                "target": "pepQ",
+                "percent_depth_pass": 100.0,
+                "median_depth": 63.5
+            },
+            {
+                "target": "Rv2680",
+                "percent_depth_pass": 100.0,
+                "median_depth": 61.0
+            },
+            {
+                "target": "Rv2681",
+                "percent_depth_pass": 100.0,
+                "median_depth": 57.0
+            },
+            {
+                "target": "Rv2752c",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "ald",
+                "percent_depth_pass": 100.0,
+                "median_depth": 62.0
+            },
+            {
+                "target": "ddlA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 56.0
+            },
+            {
+                "target": "fbiD",
+                "percent_depth_pass": 100.0,
+                "median_depth": 71.0
+            },
+            {
+                "target": "Rv3083",
+                "percent_depth_pass": 100.0,
+                "median_depth": 64.0
+            },
+            {
+                "target": "whiB7",
+                "percent_depth_pass": 100.0,
+                "median_depth": 64.0
+            },
+            {
+                "target": "Rv3236c",
+                "percent_depth_pass": 100.0,
+                "median_depth": 61.0
+            },
+            {
+                "target": "lpqB",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "mtrB",
+                "percent_depth_pass": 100.0,
+                "median_depth": 63.0
+            },
+            {
+                "target": "mtrA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "fbiA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 53.0
+            },
+            {
+                "target": "fbiB",
+                "percent_depth_pass": 100.0,
+                "median_depth": 61.0
+            },
+            {
+                "target": "alr",
+                "percent_depth_pass": 100.0,
+                "median_depth": 59.0
+            },
+            {
+                "target": "rpoA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 61.0
+            },
+            {
+                "target": "ddn",
+                "percent_depth_pass": 100.0,
+                "median_depth": 65.0
+            },
+            {
+                "target": "clpC1",
+                "percent_depth_pass": 100.0,
+                "median_depth": 63.0
+            },
+            {
+                "target": "panD",
+                "percent_depth_pass": 100.0,
+                "median_depth": 62.5
+            },
+            {
+                "target": "glpK",
+                "percent_depth_pass": 100.0,
+                "median_depth": 58.0
+            },
+            {
+                "target": "dprE2",
+                "percent_depth_pass": 100.0,
+                "median_depth": 66.0
+            },
+            {
+                "target": "embC",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "embA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 55.0
+            },
+            {
+                "target": "embB",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "aftB",
+                "percent_depth_pass": 100.0,
+                "median_depth": 60.0
+            },
+            {
+                "target": "ubiA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 61.0
+            },
+            {
+                "target": "ethA",
+                "percent_depth_pass": 100.0,
+                "median_depth": 61.0
+            },
+            {
+                "target": "ethR",
+                "percent_depth_pass": 100.0,
+                "median_depth": 63.0
+            },
+            {
+                "target": "whiB6",
+                "percent_depth_pass": 100.0,
+                "median_depth": 59.0
+            },
+            {
+                "target": "gid",
+                "percent_depth_pass": 100.0,
+                "median_depth": 53.0
+            }
+        ],
+        "missing_positions": []
+    },
+    "linked_samples": [],
+    "gene_name2locus_tag": {
+        "dnaA": "Rv0001",
+        "gyrB": "Rv0005",
+        "gyrA": "Rv0006",
+        "Rv0010c": "Rv0010c",
+        "Rv0077c": "Rv0077c",
+        "Rv0078": "Rv0078",
+        "fgd1": "Rv0407",
+        "mshA": "Rv0486",
+        "ccsA": "Rv0529",
+        "Rv0565c": "Rv0565c",
+        "hadA": "Rv0635",
+        "nusG": "Rv0639",
+        "mmaA3": "Rv0643c",
+        "rpoB": "Rv0667",
+        "rpoC": "Rv0668",
+        "mmpL5": "Rv0676c",
+        "mmpS5": "Rv0677c",
+        "mmpR5": "Rv0678",
+        "rpsL": "Rv0682",
+        "rplC": "Rv0701",
+        "Rv1129c": "Rv1129c",
+        "fbiC": "Rv1173",
+        "sigE": "Rv1221",
+        "Rv1258c": "Rv1258c",
+        "embR": "Rv1267c",
+        "atpE": "Rv1305",
+        "rrs": "EBG00000313325",
+        "rrl": "EBG00000313339",
+        "Rv1453": "Rv1453",
+        "inhA": "Rv1484",
+        "rpsA": "Rv1630",
+        "tsnR": "Rv1644",
+        "tlyA": "Rv1694",
+        "cycA": "Rv1704c",
+        "bacA": "Rv1819c",
+        "ndh": "Rv1854c",
+        "katG": "Rv1908c",
+        "PPE35": "Rv1918c",
+        "Rv1979c": "Rv1979c",
+        "pncA": "Rv2043c",
+        "Rv2073c": "Rv2073c",
+        "mshC": "Rv2130c",
+        "eis": "Rv2416c",
+        "ahpC": "Rv2428",
+        "Rv2477c": "Rv2477c",
+        "pepQ": "Rv2535c",
+        "Rv2680": "Rv2680",
+        "Rv2681": "Rv2681",
+        "Rv2752c": "Rv2752c",
+        "ald": "Rv2780",
+        "ddlA": "Rv2981c",
+        "fbiD": "Rv2983",
+        "Rv3083": "Rv3083",
+        "whiB7": "Rv3197A",
+        "Rv3236c": "Rv3236c",
+        "lpqB": "Rv3244c",
+        "mtrB": "Rv3245c",
+        "mtrA": "Rv3246c",
+        "fbiA": "Rv3261",
+        "fbiB": "Rv3262",
+        "alr": "Rv3423c",
+        "rpoA": "Rv3457c",
+        "ddn": "Rv3547",
+        "clpC1": "Rv3596c",
+        "panD": "Rv3601c",
+        "glpK": "Rv3696c",
+        "dprE2": "Rv3791",
+        "embC": "Rv3793",
+        "embA": "Rv3794",
+        "embB": "Rv3795",
+        "aftB": "Rv3805c",
+        "ubiA": "Rv3806c",
+        "ethA": "Rv3854c",
+        "ethR": "Rv3855",
+        "whiB6": "Rv3862c",
+        "gid": "Rv3919c"
+    }
+}

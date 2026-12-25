@@ -2,6 +2,18 @@
 
 ### Added
 
+- Pass on the TB-Profiler drug level interpretation (call, resistance level, mechanisms, comments and intrinsic resistance), the rules applied to the prediction and the resistance type. The fields are optional, so TB-Profiler v6 results parse as before. [#34](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/34)
+
+### Changed
+
+### Fixed
+
+- Parse TB-Profiler v7 output: use `drug_resistance_interpretation` for the S/R profile, leaving out drugs whose only findings carry a warning (`W`), pass on `resistance_level` and read the lowercase db `date`. Scale lineage fractions to 0-1 for TB-Profiler 6.6.4 and later, which write percentages. [#33](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/issues/33)
+
+## [v0.5.0]
+
+### Added
+
 - Serialize a computed STX `gene_symbol` display field containing distinct `stx1` and `stx2` types in hit order, stripping subtype suffixes and deduplicating hits across databases. Regenerate it from `hits` when loading results, retaining every supporting hit and its original details. [#27](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/27)
 - Parse Kraken reports into species predictions in the Bracken format, keeping only species-level rows with reads.
 
