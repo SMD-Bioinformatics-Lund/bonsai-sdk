@@ -11,7 +11,7 @@ from bonsai_libs.parse.models.base import ParseImplOut
 from bonsai_libs.parse.core.envelope import run_as_envelope
 from bonsai_libs.parse.core.registry import register_parser
 from bonsai_libs.parse.exceptions import AbsentResultError
-from bonsai_libs.parse.models.base import ElementTypeResult, PhenotypeInfo, SoupVersion
+from bonsai_libs.parse.models.base import PhenotypeInfo, SoupVersion
 from bonsai_libs.parse.models.enums import (
     AnalysisSoftware,
     AnalysisType,
@@ -21,13 +21,18 @@ from bonsai_libs.parse.models.enums import (
     VariantSubType,
     VariantType,
 )
-from bonsai_libs.parse.models.phenotype import TbProfilerVariant
+from bonsai_libs.parse.models.phenotype import (
+    TbProfilerAmrResult,
+    TbProfilerDrugInterpretation,
+    TbProfilerVariant,
+)
 from bonsai_libs.parse.models.typing import LineageInformation, LineageResults
 
 from .utils import get_db_version
 
 TBPROFILER = AnalysisSoftware.TBPROFILER
 WARNING_ONLY = "W"
+INTRINSIC_MECHANISM = "intrinsic_resistance"
 PERCENT_LINEAGES_SINCE = Version("6.6.4")
 
 
@@ -168,6 +173,33 @@ def parse_drug_resistance_info(drugs: list[dict[str, str]]) -> list[PhenotypeInf
     return phenotypes
 
 
+def _parse_drug_interpretations(
+    pred: dict[str, Any],
+) -> list[TbProfilerDrugInterpretation]:
+    """Get the drug level calls from a tbprofiler result.
+
+    Returns an empty list for versions that report no drug interpretation.
+    """
+    interpretations: list[TbProfilerDrugInterpretation] = []
+    for entry in pred.get("drug_resistance_interpretation") or []:
+        call = (entry.get("interpretation") or "").strip()
+        if not call:
+            continue
+        mechanisms = [str(mech) for mech in entry.get("resistance_mechanisms") or [] if mech]
+        levels = [str(level).lower() for level in entry.get("resistance_level") or [] if level]
+        interpretations.append(
+            TbProfilerDrugInterpretation(
+                drug=entry["drug"],
+                interpretation=call,
+                resistance_level=levels[0] if levels else None,
+                mechanisms=mechanisms,
+                comments=[str(comment) for comment in entry.get("comments") or [] if comment],
+                intrinsic=INTRINSIC_MECHANISM in mechanisms,
+            )
+        )
+    return interpretations
+
+
 def _to_lineage_result(pred: dict[str, Any]) -> LineageResults:
     """Transpose prediction result into a lineage object."""
 
@@ -186,11 +218,14 @@ def _to_lineage_result(pred: dict[str, Any]) -> LineageResults:
     ]
 
 
-def _to_amr_result(pred: dict[str, Any]) -> ElementTypeResult:
-    return ElementTypeResult(
+def _to_amr_result(pred: dict[str, Any]) -> TbProfilerAmrResult:
+    return TbProfilerAmrResult(
         phenotypes=_get_sr_profie(pred),
         genes=[],
         variants=_parse_variants(pred),
+        drug_interpretations=_parse_drug_interpretations(pred),
+        notes=[str(note) for note in pred.get("notes") or [] if note],
+        resistance_type=pred.get("drtype") or None,
     )
 
 

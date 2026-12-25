@@ -5,8 +5,10 @@ from io import StringIO
 
 import pytest
 
+from bonsai_libs.parse.core.registry import hydrate_result
 from bonsai_libs.parse.models.base import ElementTypeResult, ParserOutput, ResultEnvelope
-from bonsai_libs.parse.models.enums import AnalysisType
+from bonsai_libs.parse.models.enums import AnalysisSoftware, AnalysisType
+from bonsai_libs.parse.models.phenotype import TbProfilerAmrResult
 from bonsai_libs.parse.models.typing import LineageInformation
 from bonsai_libs.parse.parsers.tbprofiler import TbProfilerParser
 
@@ -102,3 +104,90 @@ def test_tbprofiler_lineage_fraction_scale(mtuberculosis_tbprofiler_v7_path, ver
 
     lineages = result.results[AnalysisType.LINEAGE].value
     assert [lineage.fraction for lineage in lineages] == pytest.approx([0.98, 0.98])
+
+
+def test_tbprofiler_v7_drug_interpretations(mtuberculosis_tbprofiler_v7_path):
+    """Test that v7 drug level calls, levels, mechanisms and the resistance type are kept."""
+
+    result = TbProfilerParser().parse(mtuberculosis_tbprofiler_v7_path)
+    amr = result.results[AnalysisType.AMR].value
+
+    assert amr.resistance_type == "MDR-TB"
+
+    isoniazid = next(d for d in amr.drug_interpretations if d.drug == "isoniazid")
+    assert isoniazid.interpretation == "R (high)"
+    assert isoniazid.resistance_level == "high"
+    assert isoniazid.mechanisms == ["katG:p.Ser315Thr"]
+    assert isoniazid.comments == ["High-level resistance"]
+    assert isoniazid.intrinsic is False
+
+
+def test_tbprofiler_v6_has_no_drug_interpretations(mtuberculosis_tbprofiler_v6_path):
+    """Test that v6 results parse without drug interpretations but keep notes and resistance type."""
+
+    result = TbProfilerParser().parse(mtuberculosis_tbprofiler_v6_path)
+    amr = result.results[AnalysisType.AMR].value
+
+    assert amr.drug_interpretations == []
+    assert amr.resistance_type == "MDR-TB"
+    assert amr.notes == [
+        "Rule applied: Variant(gene_name=eis,type=lof) inactivates_resistance Variant(gene_name=eis)"
+    ]
+
+
+def test_tbprofiler_intrinsic_resistance_is_flagged(mtuberculosis_tbprofiler_v7_path):
+    """Test that a drug called from intrinsic resistance is flagged and keeps its comment."""
+
+    source = json.loads(mtuberculosis_tbprofiler_v7_path.read_text())
+    source["drug_resistance_interpretation"].append(
+        {
+            "drug": "cycloserine",
+            "interpretation": "R",
+            "resistance_mechanisms": ["intrinsic_resistance", "cycA:p.Gly122Ser"],
+            "resistance_level": [],
+            "comments": ["M. bovis BCG is intrinsically resistant to cycloserine", ""],
+        }
+    )
+
+    result = TbProfilerParser().parse(StringIO(json.dumps(source)), strict=True)
+    amr = result.results[AnalysisType.AMR].value
+
+    cycloserine = next(d for d in amr.drug_interpretations if d.drug == "cycloserine")
+    assert cycloserine.intrinsic is True
+    assert cycloserine.comments == ["M. bovis BCG is intrinsically resistant to cycloserine"]
+
+
+def test_tbprofiler_warning_only_drug_is_kept_in_interpretations(mtuberculosis_tbprofiler_v7_path):
+    """Test that a warning drug is reported as W even though it is neither susceptible nor resistant."""
+
+    source = json.loads(mtuberculosis_tbprofiler_v7_path.read_text())
+    for entry in source["drug_resistance_interpretation"]:
+        if entry["drug"] == "rifampicin":
+            entry["interpretation"] = "W"
+
+    result = TbProfilerParser().parse(StringIO(json.dumps(source)), strict=True)
+    amr = result.results[AnalysisType.AMR].value
+
+    rifampicin = next(d for d in amr.drug_interpretations if d.drug == "rifampicin")
+    assert rifampicin.interpretation == "W"
+    assert "rifampicin" not in amr.phenotypes["resistant"]
+    assert "rifampicin" not in amr.phenotypes["susceptible"]
+
+
+def test_tbprofiler_drug_interpretations_survive_hydration(mtuberculosis_tbprofiler_v7_path):
+    """Test that stored results hydrate back into a result with the drug interpretation."""
+
+    amr = TbProfilerParser().parse(mtuberculosis_tbprofiler_v7_path).results[AnalysisType.AMR].value
+    stored = json.loads(amr.model_dump_json())
+
+    hydrated = hydrate_result(
+        software=AnalysisSoftware.TBPROFILER,
+        analysis_type=AnalysisType.AMR,
+        result=stored,
+    )
+
+    assert isinstance(hydrated, TbProfilerAmrResult)
+    assert hydrated.resistance_type == "MDR-TB"
+    assert [d.drug for d in hydrated.drug_interpretations] == [
+        d.drug for d in amr.drug_interpretations
+    ]

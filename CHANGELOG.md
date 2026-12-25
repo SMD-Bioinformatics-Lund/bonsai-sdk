@@ -2,6 +2,8 @@
 
 ### Added
 
+- Pass on the TB-Profiler drug level interpretation (call, resistance level, mechanisms, comments and intrinsic resistance), the rules applied to the prediction and the resistance type. The fields are optional, so TB-Profiler v6 results parse as before. [#34](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/34)
+
 ### Changed
 
 ### Fixed

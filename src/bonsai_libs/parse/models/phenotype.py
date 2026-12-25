@@ -3,9 +3,19 @@
 from pydantic import Field
 
 from bonsai_libs.parse.models.enums import AnalysisSoftware, AnalysisType
-from bonsai_libs.parse.core.registry import register_result_element_models
+from bonsai_libs.parse.core.registry import (
+    register_result_element_models,
+    register_result_model,
+)
 
-from .base import DatabaseReferenceMixin, GeneBase, PhenotypeModelMixin, VariantBase
+from .base import (
+    DatabaseReferenceMixin,
+    ElementTypeResult,
+    GeneBase,
+    PhenotypeModelMixin,
+    RWModel,
+    VariantBase,
+)
 from .enums import SequenceStrand
 
 
@@ -58,6 +68,30 @@ class TbProfilerVariant(VariantBase):
     variant_effect: str | None = None
     hgvs_nt_change: str | None = Field(default=None, description="DNA change in HGVS format")
     hgvs_aa_change: str | None = Field(default=None, description="Protein change in HGVS format")
+
+
+class TbProfilerDrugInterpretation(RWModel):
+    """Drug level resistance call made by TbProfiler."""
+
+    drug: str
+    interpretation: str = Field(..., description="Drug level call, for example R, R (high) or W")
+    resistance_level: str | None = Field(None, description="Expected resistance level")
+    mechanisms: list[str] = Field(
+        default_factory=list, description="Variants or rules the call was based on"
+    )
+    comments: list[str] = Field(
+        default_factory=list, description="Catalogue comments supporting the call"
+    )
+    intrinsic: bool = Field(False, description="Whether the species is intrinsically resistant")
+
+
+@register_result_model(AnalysisSoftware.TBPROFILER, AnalysisType.AMR)
+class TbProfilerAmrResult(ElementTypeResult):
+    """AMR result with the drug level interpretation made by TbProfiler."""
+
+    drug_interpretations: list[TbProfilerDrugInterpretation] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list, description="Rules applied to the prediction")
+    resistance_type: str | None = Field(None, description="Resistance type, for example Pre-XDR-TB")
 
 
 # ---------------------------------------------------------------------------
