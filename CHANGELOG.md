@@ -3,6 +3,7 @@
 ### Added
 
 - Pass on the TB-Profiler drug level interpretation (call, resistance level, mechanisms, comments and intrinsic resistance), the rules applied to the prediction and the resistance type. The fields are optional, so TB-Profiler v6 results parse as before. [#34](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/pull/34)
+- Parse NTM-Profiler results into species predictions, AMR and sub-species barcode calls. Both result types are handled: a species-only result reports its taxa and no resistance. Taxa failing QC are kept and flagged rather than dropped, resistance genes are parsed alongside variants, and the species-specific resistance database is reported as the database version, falling back to the species database. Susceptible drugs are not listed, since NTM-Profiler reports no drug panel. [#36](https://github.com/SMD-Bioinformatics-Lund/bonsai-sdk/issues/36)
 
 ### Changed
 

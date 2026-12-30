@@ -1,0 +1,50 @@
+{
+    "schema_version": "1.1.0",
+    "pipeline": {
+        "software_version": "0.8.2",
+        "species_db_version": {
+            "name": "ntmdb",
+            "commit": "a31f4c90",
+            "date": "Tue Jun 17 11:02:44 2026 +0100",
+            "author": "jodyphelan",
+            "repo": "git@github.com:jodyphelan/ntmdb.git"
+        },
+        "resistance_db_version": null,
+        "software": [
+            {
+                "process": "species_prediction",
+                "software": "sylph"
+            },
+            {
+                "process": "mapping",
+                "software": "bwa"
+            },
+            {
+                "process": "variant_calling",
+                "software": "freebayes"
+            }
+        ]
+    },
+    "id": "ntm_test_2",
+    "result_type": "Species",
+    "taxa": [
+        {
+            "species": "Mycobacterium gordonae",
+            "ani": 97.9,
+            "abundance": 0.88,
+            "relative_abundance": 0.88,
+            "coverage": 44.5,
+            "accession": "GCF_900637745.1",
+            "ncbi_organism_name": "Mycobacterium gordonae",
+            "prediction_method": "sylph",
+            "notes": [
+                "No resistance database available for this species"
+            ]
+        }
+    ],
+    "qc_fail_taxa": [],
+    "qc": {
+        "num_sequences": 2104884,
+        "num_bases": 631465200
+    }
+}

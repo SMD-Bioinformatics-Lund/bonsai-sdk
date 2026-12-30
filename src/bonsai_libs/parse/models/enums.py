@@ -17,6 +17,7 @@ class AnalysisSoftware(StrEnum):
     MYKROBE = "mykrobe"
     MLST = "mlst"
     NANOPLOT = "nanoplot"
+    NTMPROFILER = "ntmprofiler"
     PLASMIDFINDER = "plasmidfinder"
     POSTALIGNQC = "postalignqc"
     QUAST = "quast"
