@@ -1,0 +1,276 @@
+{
+    "schema_version": "1.1.0",
+    "pipeline": {
+        "software_version": "0.8.2",
+        "species_db_version": {
+            "name": "ntmdb",
+            "commit": "a31f4c90",
+            "date": "Tue Jun 17 11:02:44 2026 +0100",
+            "author": "jodyphelan",
+            "repo": "git@github.com:jodyphelan/ntmdb.git"
+        },
+        "resistance_db_version": {
+            "name": "Mycobacterium_abscessus",
+            "commit": "7b2d55e1",
+            "date": "Mon Jul 28 09:14:03 2026 +0100",
+            "author": "jodyphelan",
+            "db-schema-version": "1.0.0"
+        },
+        "software": [
+            {
+                "process": "species_prediction",
+                "software": "sylph"
+            },
+            {
+                "process": "mapping",
+                "software": "bwa"
+            },
+            {
+                "process": "variant_calling",
+                "software": "freebayes"
+            }
+        ]
+    },
+    "id": "ntm_test_1",
+    "result_type": "Profile",
+    "taxa": [
+        {
+            "species": "Mycobacterium abscessus",
+            "ani": 98.7,
+            "abundance": 0.94,
+            "relative_abundance": 0.94,
+            "coverage": 61.2,
+            "accession": "GCF_000069185.1",
+            "ncbi_organism_name": "Mycobacterium abscessus ATCC 19977",
+            "prediction_method": "sylph",
+            "notes": []
+        }
+    ],
+    "qc_fail_taxa": [
+        {
+            "species": "Mycobacterium chelonae",
+            "ani": 91.2,
+            "abundance": 0.03,
+            "relative_abundance": 0.03,
+            "coverage": 1.1,
+            "accession": "GCF_001632805.1",
+            "ncbi_organism_name": null,
+            "prediction_method": "sylph",
+            "notes": [
+                "Below ANI threshold"
+            ]
+        }
+    ],
+    "qc": {
+        "percent_reads_mapped": 96.4,
+        "num_reads_mapped": 1840221,
+        "target_median_depth": 76.0,
+        "genome_median_depth": 61.0,
+        "target_qc": [
+            {
+                "target": "rrl",
+                "percent_depth_pass": 100.0,
+                "median_depth": 78.0
+            },
+            {
+                "target": "rrs",
+                "percent_depth_pass": 100.0,
+                "median_depth": 81.0
+            },
+            {
+                "target": "erm(41)",
+                "percent_depth_pass": 99.4,
+                "median_depth": 74.0
+            }
+        ],
+        "missing_positions": []
+    },
+    "resistance_db": {
+        "name": "Mycobacterium_abscessus",
+        "commit": "7b2d55e1",
+        "date": "Mon Jul 28 09:14:03 2026 +0100",
+        "author": "jodyphelan",
+        "db-schema-version": "1.0.0"
+    },
+    "notes": [
+        "Inducible macrolide resistance possible, erm(41) T28 sequevar"
+    ],
+    "barcode": [
+        {
+            "id": "abscessus",
+            "frequency": 1.0,
+            "info": [
+                {
+                    "subspecies": "Mycobacterium abscessus subsp. abscessus"
+                }
+            ],
+            "support": [
+                {
+                    "id": "abscessus",
+                    "chrom": "NZ_CP009588.1",
+                    "pos": 2315110,
+                    "target_allele_count": 74,
+                    "other_allele_count": 0,
+                    "all_allele_count": 74,
+                    "target_allele_percent": 100.0
+                }
+            ]
+        }
+    ],
+    "dr_variants": [
+        {
+            "chrom": "NZ_CP009588.1",
+            "pos": 1476173,
+            "ref": "A",
+            "alt": "G",
+            "depth": 78,
+            "freq": 1.0,
+            "sv": false,
+            "filter": "PASS",
+            "forward_reads": 40,
+            "reverse_reads": 38,
+            "sv_len": null,
+            "gene_id": "rrl",
+            "gene_name": "rrl",
+            "feature_id": "rrl",
+            "type": "non_coding_transcript_exon_variant",
+            "change": "n.2058A>G",
+            "nucleotide_change": "n.2058A>G",
+            "protein_change": null,
+            "annotation": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "clarithromycin",
+                    "confidence": "Assoc w R",
+                    "comment": "Confers constitutive macrolide resistance",
+                    "source": "ntmdb_v1"
+                }
+            ],
+            "consequences": [],
+            "drugs": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "clarithromycin",
+                    "confidence": "Assoc w R",
+                    "comment": "Confers constitutive macrolide resistance",
+                    "source": "ntmdb_v1"
+                }
+            ]
+        },
+        {
+            "chrom": "NZ_CP009588.1",
+            "pos": 1473210,
+            "ref": "A",
+            "alt": "G",
+            "depth": 81,
+            "freq": 0.92,
+            "sv": false,
+            "filter": "PASS",
+            "forward_reads": null,
+            "reverse_reads": null,
+            "sv_len": null,
+            "gene_id": "rrs",
+            "gene_name": "rrs",
+            "feature_id": "rrs",
+            "type": "non_coding_transcript_exon_variant",
+            "change": "n.1408A>G",
+            "nucleotide_change": "n.1408A>G",
+            "protein_change": null,
+            "annotation": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "amikacin",
+                    "confidence": "Assoc w R",
+                    "comment": "",
+                    "source": "ntmdb_v1"
+                }
+            ],
+            "consequences": [],
+            "drugs": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "amikacin",
+                    "confidence": "Assoc w R",
+                    "comment": "",
+                    "source": "ntmdb_v1"
+                }
+            ]
+        }
+    ],
+    "dr_genes": [
+        {
+            "gene_id": "MAB_2297",
+            "type": "resistance_gene",
+            "filter": "pass",
+            "gene_name": "erm(41)",
+            "annotation": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "clarithromycin",
+                    "confidence": "Assoc w R",
+                    "comment": "Confers constitutive macrolide resistance",
+                    "source": "ntmdb_v1"
+                }
+            ],
+            "drugs": [
+                {
+                    "type": "drug_resistance",
+                    "drug": "clarithromycin",
+                    "confidence": "Assoc w R",
+                    "comment": "Confers constitutive macrolide resistance",
+                    "source": "ntmdb_v1"
+                }
+            ],
+            "coverage": 99.4
+        }
+    ],
+    "other_variants": [
+        {
+            "chrom": "NZ_CP009588.1",
+            "pos": 410333,
+            "ref": "C",
+            "alt": "T",
+            "depth": 65,
+            "freq": 1.0,
+            "sv": false,
+            "filter": "PASS",
+            "forward_reads": null,
+            "reverse_reads": null,
+            "sv_len": null,
+            "gene_id": "MAB_0403",
+            "gene_name": "gyrA",
+            "feature_id": "MAB_0403",
+            "type": "missense_variant",
+            "change": "p.Ala83Thr",
+            "nucleotide_change": "c.247G>A",
+            "protein_change": "p.Ala83Thr",
+            "annotation": [],
+            "consequences": []
+        }
+    ],
+    "other_genes": [],
+    "fail_variants": [
+        {
+            "chrom": "NZ_CP009588.1",
+            "pos": 1473401,
+            "ref": "G",
+            "alt": "A",
+            "depth": 4,
+            "freq": 0.25,
+            "sv": false,
+            "filter": "min_depth",
+            "forward_reads": null,
+            "reverse_reads": null,
+            "sv_len": null,
+            "gene_id": "rrs",
+            "gene_name": "rrs",
+            "feature_id": "rrs",
+            "type": "non_coding_transcript_exon_variant",
+            "change": "n.1599G>A",
+            "nucleotide_change": "n.1599G>A",
+            "protein_change": null,
+            "annotation": [],
+            "consequences": []
+        }
+    ]
+}

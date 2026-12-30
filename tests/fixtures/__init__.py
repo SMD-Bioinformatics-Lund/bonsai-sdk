@@ -8,6 +8,7 @@ from bonsai_libs.parse.models.hamronization import (
 
 from .ecoli import *
 from .kpneumoniae import *
+from .mabscessus import *
 from .mtuberculosis import *
 from .saureus import *
 from .streptococcus import *
