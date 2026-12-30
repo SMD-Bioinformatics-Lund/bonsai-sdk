@@ -6,6 +6,8 @@
 
 ### Fixed
 
+- Take the package version from the committed `_version.py` alone. setuptools-scm was configured to overwrite that file during every build, so v0.1.0, v0.2.0 and v0.2.1 all reported `0.1.dev3+gf1ed3b43f.d20260218` and v0.3.0 reported `0.2.1.dev40+g42cf52106.d20260909`.
+
 ## [v0.5.0]
 
 ### Added
