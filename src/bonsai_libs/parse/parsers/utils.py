@@ -155,8 +155,10 @@ def reformat_date_str(input_date: str) -> str:
 
 def get_db_version(db_version: dict) -> str:
     """Get database version"""
-    backup_version = db_version["name"] + "_" + reformat_date_str(db_version["Date"])
-    return db_version["commit"] if "commit" in db_version else backup_version
+    if db_version.get("commit"):
+        return db_version["commit"]
+    date = db_version.get("Date") or db_version.get("date")
+    return f"{db_version['name']}_{reformat_date_str(date)}" if date else db_version["name"]
 
 
 def safe_int(
